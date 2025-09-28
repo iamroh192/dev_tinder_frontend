@@ -37,7 +37,7 @@ const Signup = () => {
     });
 
   const onSubmit = (data) => {
-    data.skills = data.skills.map((skill)=>skill.value)
+    data.skills = data.skills?data.skills.map((skill)=>skill.value):[]
     signupMutate.mutate(data)
     // TODO: call your signup API here
   };

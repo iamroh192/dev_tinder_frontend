@@ -1,13 +1,11 @@
 import { useForm } from "react-hook-form";
 import AuthLogin from "../mutationHooks/useAuthenticateLogin";
 import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-
-
+import { useNavigate, Link } from "react-router-dom";
 
 const Login = () => {
   const loginMutate = AuthLogin();
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const {
     register,
@@ -17,17 +15,27 @@ const Login = () => {
 
   const onSubmit = (data) => {
     console.log("Form data:", data);
-    loginMutate.mutate(data); 
+    loginMutate.mutate(data);
   };
-    useEffect(()=>{
-      const user = JSON.parse(localStorage.getItem("user") || "null");
-      if(user){
-          navigate("/feed")
-      }
-    },[])
+
+  useEffect(() => {
+    const user = JSON.parse(localStorage.getItem("user") || "null");
+    if (user) {
+      navigate("/feed");
+    }
+  }, []);
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-base-200">
+    <div className="relative min-h-screen bg-base-200 flex items-center justify-center">
+      {/* Signup link at top right of page */}
+      <div className="absolute top-4 right-6 text-sm">
+        <span className="mr-1">New user?</span>
+        <Link to="/signup" className="text-blue-600 hover:underline font-extrabold">
+          Signup
+        </Link>
+      </div>
+
+      {/* Login card */}
       <div className="card w-96 bg-base-100 shadow-sm">
         <div className="card-body">
           <form onSubmit={handleSubmit(onSubmit)}>
@@ -62,7 +70,7 @@ const Login = () => {
                   className="input"
                   placeholder="Type here"
                   {...register("password", {
-                    required: "Password is required"
+                    required: "Password is required",
                   })}
                 />
                 {errors.password && (

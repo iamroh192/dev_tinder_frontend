@@ -10,7 +10,6 @@ const EditProfile = () => {
   const editProfileMutate = useEditProfile()
   const {data:skills} = useGetSkills()
   
-  console.log("skills in edit profile",skills)
 
   const skillOptions = skills?.map((skill) => ({
     value: skill,
@@ -29,7 +28,7 @@ const EditProfile = () => {
       gender: user.gender || "",
       photoURL: user.photoURL || "",
       about: user.about || "",
-      skills: user.skills || "",
+      skills:user.skills?.map((s) => ({ value: s, label: s })) || [],
     },
   });
 
